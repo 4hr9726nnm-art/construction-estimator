@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"/>
-<title>Free Construction Cost Estimator | Evans Engineering & Construction</title>
+<title>Construction Cost Estimator | Evans Engineering & Construction</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
   :root {
@@ -391,7 +391,7 @@
     <div class="header-right">
       <div class="token-bar">
         <span class="tk-label">Estimates</span>
-        <span class="tk-count" id="token-display">2</span>
+        <span class="tk-count" id="token-display">0</span>
         <span class="tk-unit">left</span>
       </div>
       <button class="buy-more-btn" onclick="openPaywall()">+ Buy More</button>
@@ -401,7 +401,7 @@
   <div class="hero">
     <h1>ESTIMATE ANY<br/>BUILD, ANYWHERE</h1>
     <p>AI-powered cost breakdowns for any construction project worldwide — residential, commercial, industrial or public infrastructure.</p>
-    <div class="free-banner">✦ 2 Free Estimates Included · No Sign-Up Required</div>
+    <div class="free-banner">✦ Bundles from $3 · No Sign-Up Required</div>
   </div>
 
   <div class="estimator-grid">
@@ -552,8 +552,8 @@
 <div class="modal-overlay" id="paywall-modal">
   <div class="modal">
     <button class="modal-close" onclick="closePaywall()">✕</button>
-    <h2>GET MORE ESTIMATES</h2>
-    <p class="modal-sub">You've used your <strong>2 free estimates</strong>. Purchase a token bundle to continue — affordable for professionals worldwide.</p>
+    <h2>BUY ESTIMATES</h2>
+    <p class="modal-sub">Purchase a token bundle to get started — affordable for professionals worldwide.</p>
     <div class="bundles">
       <div class="bundle" data-tokens="10" data-price="3.00" data-label="Starter" onclick="selectBundle(this)"><div class="b-name">Starter</div><div class="b-tokens">10</div><div class="b-unit">estimates</div><div class="b-price">$3.00</div><div class="b-per">$0.30 each</div></div>
       <div class="bundle selected" data-tokens="30" data-price="7.00" data-label="Pro" onclick="selectBundle(this)"><div class="b-badge">BEST VALUE</div><div class="b-name">Pro</div><div class="b-tokens">30</div><div class="b-unit">estimates</div><div class="b-price">$7.00</div><div class="b-per">$0.23 each</div></div>
@@ -609,7 +609,7 @@ const ANTHROPIC_API_KEY = atob('ANTHROPIC_KEY_PLACEHOLDER');
 // ============================================================
 // TOKEN SYSTEM
 // ============================================================
-function getTokens() { return parseInt(localStorage.getItem('ec_tokens') ?? '2'); }
+function getTokens() { return localStorage.getItem('ec_used_keys') ? parseInt(localStorage.getItem('ec_tokens') ?? '0') : 0; }
 function setTokens(n) { localStorage.setItem('ec_tokens', n); updateTokenDisplay(); }
 function useToken() { const t = getTokens(); if (t <= 0) return false; setTokens(t - 1); return true; }
 function updateTokenDisplay() {
@@ -730,6 +730,7 @@ async function redeemCode() {
   setTokens(newTotal);
   used.push(licenseKey.toUpperCase());
   localStorage.setItem('ec_used_keys', JSON.stringify(used));
+  updateTokenDisplay();
   document.getElementById('redeem-input').value = '';
   msgEl.innerHTML = `<span style="color:var(--green)">✓ ${matchedProduct} activated! ${tokensToAdd} estimates added. You now have <strong>${newTotal} estimates</strong> remaining.</span>`;
   setTimeout(() => closePaywall(), 3000);
